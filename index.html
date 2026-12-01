@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Atelier LinkedIn & IA - Audit de Profil</title>
+    <title>Atelier LinkedIn & IA - Boîte à Outils</title>
     <style>
         :root {
             --bg-color: #0f172a;
@@ -28,7 +28,7 @@
         }
 
         .container {
-            max-width: 800px;
+            max-width: 900px;
             width: 100%;
         }
 
@@ -50,17 +50,19 @@
         /* Style des onglets */
         .tabs {
             display: flex;
+            flex-wrap: wrap;
             gap: 10px;
             margin-bottom: 20px;
         }
 
         .tab-btn {
             flex: 1;
+            min-width: 150px;
             padding: 15px;
             background-color: var(--card-bg);
             border: 2px solid transparent;
             color: var(--text-muted);
-            font-size: 1em;
+            font-size: 0.9em;
             font-weight: bold;
             cursor: pointer;
             border-radius: 8px;
@@ -92,24 +94,27 @@
             border-radius: 8px;
             padding: 15px;
             font-family: 'Courier New', Courier, monospace;
-            font-size: 0.9em;
+            font-size: 0.85em;
             color: #e2e8f0;
             white-space: pre-wrap;
             line-height: 1.5;
             position: relative;
             margin-bottom: 15px;
+            max-height: 400px;
+            overflow-y: auto;
         }
 
         .copy-btn {
             background-color: var(--primary);
             color: white;
             border: none;
-            padding: 10px 20px;
+            padding: 12px 20px;
             border-radius: 6px;
             cursor: pointer;
             font-weight: bold;
             transition: background 0.3s;
             width: 100%;
+            font-size: 1em;
         }
 
         .copy-btn:hover {
@@ -178,22 +183,23 @@
     <div class="container">
         <header>
             <h1>🚀 Atelier LinkedIn & IA</h1>
-            <p class="subtitle">Optimisez votre profil comme un pro (avec l'aide de l'Intelligence Artificielle)</p>
+            <p class="subtitle">Votre boîte à outils : Diagnostic, Construction et Vente</p>
         </header>
 
         <div class="tabs">
-            <button class="tab-btn active" onclick="openTab('prompt')">1. Le Prompt (Audit IA)</button>
-            <button class="tab-btn" onclick="openTab('checklist')">2. Ma Check-list de Score</button>
+            <button class="tab-btn active" onclick="openTab('prompt-diagnostic', this)">1. Diagnostic</button>
+            <button class="tab-btn" onclick="openTab('prompt-vierge', this)">2. Profil Vierge</button>
+            <button class="tab-btn" onclick="openTab('prompt-vendeur', this)">3. Profil Vendeur</button>
+            <button class="tab-btn" onclick="openTab('checklist', this)">4. Check-list</button>
         </div>
 
-        <!-- Onglet 1 : Le Prompt -->
-        <div id="prompt" class="tab-content active">
-            <h2>🤖 Copiez-collez ce prompt dans ChatGPT ou Claude</h2>
+        <!-- Onglet 1 : Diagnostic -->
+        <div id="prompt-diagnostic" class="tab-content active">
+            <h2>🔍 Diagnostic (Profil existant)</h2>
             <p style="color: var(--text-muted); margin-bottom: 15px;">
-                <em>Assurez-vous d'avoir préalablement exporté votre profil LinkedIn en PDF (ou fait des captures d'écran).</em>
+                <em>Utilisez ce prompt si vous avez déjà un profil et souhaitez l'optimiser.</em>
             </p>
-            
-            <div class="prompt-box" id="prompt-text">
+            <div class="prompt-box" id="text-diagnostic">
 Agis comme un recruteur expert et un coach en personal branding. Je te confie le diagnostic et l'optimisation de mon profil LinkedIn pour m'aider à décrocher un stage ou une alternance.
 
 Voici mon profil : [Colle ici le texte de ton profil exporté en PDF ou fais un copier-coller de tes sections].
@@ -225,11 +231,74 @@ Une fois que j'ai répondu à toutes les questions, propose-moi 3 versions prêt
 3. La description de mon expérience la plus pertinente.
 
 Règles : français naturel, première personne, pas de jargon creux, des résultats chiffrés quand c'est possible. N'invente aucune expérience ni aucun chiffre.</div>
-            
-            <button class="copy-btn" id="copyBtn" onclick="copyPrompt()">📋 Copier le prompt</button>
+            <button class="copy-btn" onclick="copyPrompt('text-diagnostic', this)">📋 Copier le prompt Diagnostic</button>
         </div>
 
-        <!-- Onglet 2 : Check-list -->
+        <!-- Onglet 2 : Profil Vierge -->
+        <div id="prompt-vierge" class="tab-content">
+            <h2>🌱 Création de Profil (Partir de zéro)</h2>
+            <p style="color: var(--text-muted); margin-bottom: 15px;">
+                <em>Utilisez ce prompt si vous n'avez pas encore de profil ou s'il est vide.</em>
+            </p>
+            <div class="prompt-box" id="text-vierge">
+Agis comme un coach expert en personal branding et un recruteur spécialisé dans le recrutement d'étudiants et de jeunes diplômés.
+
+Mon objectif est de CRÉER MON PROFIL LINKEDIN DE A À Z, car je n'ai actuellement rien ou presque rien sur mon profil. Je suis étudiant(e) et je cherche à décrocher un stage, une alternance ou un premier emploi.
+
+--- ÉTAPE 1 : DÉFINIR MON OBJECTIF ---
+Pose-moi ces questions UNE PAR UNE. Attends ma réponse avant de passer à la suivante :
+1. Quelle est ta formation actuelle (filière, niveau d'études) ?
+2. Quel est ton objectif principal sur LinkedIn (stage, alternance, premier emploi, réseau) ? Pour quelle période ?
+3. Quel secteur d'activité ou quel type de poste vises-tu ?
+4. As-tu des expériences (jobs d'été, bénévolat, associations, projets d'école) même courtes ? Lesquelles ?
+5. Quelles sont tes passions ou centres d'intérêt (sport, jeux vidéo, musique, lecture, tech, etc.) ?
+6. Quelles sont les 3 compétences que tu penses maîtriser le mieux (même si tu penses qu'elles sont "basiques") ?
+
+--- ÉTAPE 2 : CONSTRUIRE MON PROFIL ---
+Une fois que j'ai répondu à toutes les questions, propose-moi :
+1. Un titre LinkedIn percutant (en utilisant la formule : Poste/Formation + Spécialité + Objectif).
+2. Un texte pour la section "À propos" structuré en 3 paragraphes (Qui je suis + Ce que j'apporte + Mon objectif), avec un ton professionnel mais naturel.
+3. Une description pour ma formation actuelle (en mettant en avant les projets et les compétences acquises).
+4. Une description pour mon expérience la plus pertinente (même si c'est un job d'été ou du bénévolat), en utilisant le format : Action + Résultat.
+5. Une liste de 5 à 10 compétences à ajouter sur mon profil.
+
+Règles : français naturel, première personne, pas de jargon creux, pas de phrases clichées. N'invente AUCUNE expérience ni aucun diplôme.</div>
+            <button class="copy-btn" onclick="copyPrompt('text-vierge', this)">📋 Copier le prompt Profil Vierge</button>
+        </div>
+
+        <!-- Onglet 3 : Profil Vendeur -->
+        <div id="prompt-vendeur" class="tab-content">
+            <h2>💼 Profil Vendeur (Prospection & Vente)</h2>
+            <p style="color: var(--text-muted); margin-bottom: 15px;">
+                <em>Utilisez ce prompt si vous voulez vendre un produit, un service ou vos compétences en freelance.</em>
+            </p>
+            <div class="prompt-box" id="text-vendeur">
+Agis comme un expert en marketing B2B et un copywriter spécialisé dans la conversion sur LinkedIn.
+
+Mon objectif est d'OPTIMISER MON PROFIL LINKEDIN POUR VENDRE [mon produit / mon service / mes compétences en freelance] et générer des prospects qualifiés.
+
+--- ÉTAPE 1 : COMPRENDRE MON OFFRE ---
+Pose-moi ces questions UNE PAR UNE. Attends ma réponse avant de passer à la suivante :
+1. Que vends-tu exactement (produit, service, compétence) ?
+2. À qui s'adresse ton offre (type de client, secteur, taille d'entreprise) ?
+3. Quel est le problème principal que ton offre résout pour ton client ?
+4. Quels sont les résultats concrets que tu as déjà obtenus (chiffres, témoignages, avant/après) ?
+5. Quelle est ta proposition de valeur unique par rapport à la concurrence ?
+6. Quel est ton objectif principal sur LinkedIn (générer des rendez-vous, des messages entrants, des ventes directes) ?
+
+--- ÉTAPE 2 : CONSTRUIRE MON PROFIL DE VENTE ---
+Une fois que j'ai répondu à toutes les questions, propose-moi :
+1. Un titre LinkedIn orienté bénéfice client (qui dit ce que tu fais et pour qui, pas juste ton poste).
+2. Une section "À propos" structurée comme une page de vente : Accroche (problème du client) > Solution (ton offre) > Preuves (résultats) > Appel à l'action.
+3. Une description de ton expérience principale orientée résultats clients.
+4. Une bannière (idée de texte et de visuel) qui dit en un coup d'œil ce que tu fais et pour qui.
+5. Une liste de 3 idées de posts LinkedIn pour attirer tes clients idéaux (conseils, études de cas, retours d'expérience).
+
+Règles : français naturel, ton professionnel et orienté client, des résultats chiffrés quand c'est possible. N'invente aucun chiffre ni aucun témoignage.</div>
+            <button class="copy-btn" onclick="copyPrompt('text-vendeur', this)">📋 Copier le prompt Profil Vendeur</button>
+        </div>
+
+        <!-- Onglet 4 : Check-list -->
         <div id="checklist" class="tab-content">
             <h2>📝 Évaluez votre profil actuel</h2>
             <p style="color: var(--text-muted); margin-bottom: 15px;">Cochez les cases pour calculer votre score sur 10.</p>
@@ -248,28 +317,24 @@ Règles : français naturel, première personne, pas de jargon creux, des résul
 
     <script>
         // --- Logique des Onglets ---
-        function openTab(tabName) {
-            // Cacher tous les contenus
+        function openTab(tabName, btnElement) {
             document.querySelectorAll('.tab-content').forEach(tab => tab.classList.remove('active'));
-            // Retirer la classe active de tous les boutons
             document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
             
-            // Afficher le contenu sélectionné
             document.getElementById(tabName).classList.add('active');
-            // Activer le bouton correspondant
-            event.currentTarget.classList.add('active');
+            btnElement.classList.add('active');
         }
 
         // --- Logique du bouton Copier ---
-        function copyPrompt() {
-            const promptText = document.getElementById('prompt-text').innerText;
+        function copyPrompt(elementId, btnElement) {
+            const promptText = document.getElementById(elementId).innerText;
             navigator.clipboard.writeText(promptText).then(() => {
-                const btn = document.getElementById('copyBtn');
-                btn.innerText = '✅ Copié !';
-                btn.classList.add('copied');
+                const originalText = btnElement.innerText;
+                btnElement.innerText = '✅ Copié !';
+                btnElement.classList.add('copied');
                 setTimeout(() => {
-                    btn.innerText = '📋 Copier le prompt';
-                    btn.classList.remove('copied');
+                    btnElement.innerText = originalText;
+                    btnElement.classList.remove('copied');
                 }, 2000);
             });
         }
@@ -290,7 +355,6 @@ Règles : français naturel, première personne, pas de jargon creux, des résul
 
         const container = document.getElementById('checklist-items');
 
-        // Générer les items
         checklistData.forEach((item, index) => {
             const div = document.createElement('div');
             div.className = 'checklist-item';
@@ -301,7 +365,6 @@ Règles : français naturel, première personne, pas de jargon creux, des résul
             container.appendChild(div);
         });
 
-        // Mettre à jour le score
         function updateScore() {
             const checkboxes = document.querySelectorAll('input[type="checkbox"]');
             let checkedCount = 0;
@@ -314,7 +377,6 @@ Règles : français naturel, première personne, pas de jargon creux, des résul
 
             scoreDisplay.innerText = `${checkedCount} / 10`;
             
-            // Réinitialiser les classes de couleur
             scoreDisplay.className = 'score-value';
             scoreMessage.className = 'score-message';
 
